@@ -1,0 +1,2 @@
+1. Se não houver nenhum registro de alimentação cadastrado, o endpoint deve retornar um array vazio ([]) com status 200, sem mensagem de erro.
+2. Apenas usuários autenticados podem acessar o histórico de alimentações.
