@@ -1,0 +1,2 @@
+1. O endpoint só retorna a lista de alimentações se o animal com o animalId informado existir. Caso contrário, a API deve retornar status 404 com uma mensagem de erro apropriada.
+2. RN15. Se o animal existir, mas não houver nenhum registro de alimentação para ele, o endpoint deve retornar um array vazio ([]) com status 200, sem mensagem de erro.
