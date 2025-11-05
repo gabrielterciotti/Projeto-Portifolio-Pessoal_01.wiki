@@ -1,4 +1,4 @@
-## Login do Usuário
+## CT-RN1-001
 
 **ID:** CT-RN1-001
 
@@ -32,7 +32,7 @@
 - Usuário autenticado recebe um token de acesso válido.
 - Tentativas inválidas de login retornam erro e não geram token.
 
-## Validar retorno de erro ao informar credenciais inválidas
+## CT-RN2-001
 
 **ID:** CT-RN2-001
 
@@ -67,7 +67,7 @@
 - O usuário permanece não autenticado no sistema.
 
 
-## Cadastro de animal com nome duplicado para o mesmo tutor
+## CT-RN3-001
 
 **ID:** CT-RN3-001
 
@@ -101,7 +101,7 @@
 - O segundo animal com nome duplicado não é cadastrado para o mesmo tutor.
 - O sistema impede a duplicidade, mantendo a integridade dos dados.
 
-## Cadastro de animal com idade não inteira ou não positiva
+## CT-RN4-001
 
 **ID:** CT-RN4-001
 
@@ -136,7 +136,7 @@
 - O sistema garante que somente animais com idade inteira positiva são aceitos.
 
 
-## Usuário não autenticado não pode visualizar a lista de animais
+## CT-RN5-001
 
 **ID:** CT-RN5-001
 
@@ -168,7 +168,7 @@
 - Nenhuma informação da lista de animais é exibida ao usuário não autenticado.
 - O sistema mantém a restrição de acesso.
 
-## Retorno de array vazio quando não há animais cadastrados
+## CT-RN6-001
 
 **ID:** CT-RN6-001
 
@@ -200,7 +200,7 @@
 - Nenhuma informação de animais é retornada.
 - O sistema apresenta o array vazio e status 200, sem mensagem de erro.
 
-## Retorno de erro ao consultar animal inexistente
+## CT-RN7-001
 
 **ID:** CT-RN7-001
 
@@ -232,7 +232,7 @@
 - Nenhuma informação de animal é retornada.
 - Sistema retorna erro e indica ausência do animal solicitado.
 
-## Usuário não autenticado não pode consultar animal
+## CT-RN8-001
 
 **ID:** CT-RN8-001
 
@@ -265,7 +265,7 @@
 - Nenhuma informação do animal consultado é exibida ao usuário não autenticado.
 - O sistema mantém a restrição de acesso.
 
-## Usuário não autenticado não pode alterar dados de animal
+## CT-RN9-001
 
 **ID:** CT-RN9-001
 
@@ -299,7 +299,7 @@
 - Nenhuma alteração é realizada nos dados do animal.
 - O sistema mantém a restrição de acesso para alteração.
 
-## Não permitir alteração do nome do animal para um nome já existente para o mesmo tutor
+## CT-RN10-001
 
 **ID:** CT-RN10-001
 
@@ -334,7 +334,7 @@
 - O nome do animal não é alterado para o nome duplicado.
 - O sistema mantém a integridade dos dados, impedindo duplicidade.
 
-## Retorno de erro ao tentar excluir animal inexistente
+## CT-RN11-001
 
 **ID:** CT-RN11-001
 
@@ -366,7 +366,7 @@
 - Nenhuma exclusão é realizada no banco de dados.
 - O sistema informa claramente a inexistência do animal solicitado.
 
-## Exclusão de animal com ID válido
+## CT-RN12-001
 
 **ID:** CT-RN12-001
 
@@ -397,7 +397,7 @@
 - O animal informado é removido do banco de dados.
 - Não é possível consultar o animal excluído após a operação.
 
-## Registro de alimentação apenas para animais existentes e ativos
+## CT-RN13-001
 
 **ID:** CT-RN13-001
 
@@ -429,7 +429,7 @@
 - O registro de alimentação está associado ao animal ativo.
 - O sistema impede registro de alimentação para animais inexistentes ou inativos.
 
-## Não permitir registro de duas alimentações para o mesmo animal no mesmo horário
+## CT-RN14-001
 
 **ID:** CT-RN14-001
 
@@ -464,7 +464,7 @@
 - Apenas uma alimentação para o animal é registrada no horário específico.
 - O sistema impede duplicidade de registro de alimentação no mesmo horário.
 
-## Retorno de array vazio quando não há registros de alimentação cadastrados
+## CT-RN15-001
 
 **ID:** CT-RN15-001
 
@@ -497,7 +497,7 @@
 - Nenhuma informação de alimentação é retornada.
 - O sistema apresenta o array vazio e status 200, sem mensagem de erro.
 
-## Apenas usuários autenticados podem acessar o histórico de alimentações
+## CT-RN16-001
 
 **ID:** CT-RN16-001
 
@@ -528,7 +528,7 @@
 - Nenhuma informação de alimentação é exibida ao usuário não autenticado.
 - O sistema protege o histórico contra acessos não autorizados.
 
-## Retorno de erro ao solicitar lista de alimentações para animal inexistente
+## CT-RN17-001
 
 **ID:** CT-RN17-001
 
@@ -560,7 +560,7 @@
 - Nenhuma informação de alimentação é retornada.
 - O sistema informa claramente a inexistência do animal solicitado.
 
-## Retorno de array vazio de alimentação para animal existente sem registros
+## CT-RN18-001
 
 **ID:** CT-RN18-001
 
@@ -593,7 +593,7 @@
 - Nenhuma informação de alimentação é retornada.
 - O sistema apresenta o array vazio e status 200, sem mensagem de erro.
 
-## Retorno de erro ao tentar excluir alimentação inexistente
+## CT-RN19-001
 
 **ID:** CT-RN19-001
 
@@ -625,7 +625,7 @@
 - Nenhuma exclusão é realizada no banco de dados.
 - O sistema informa claramente a inexistência do registro solicitado.
 
-## Exclusão de registro de alimentação com ID válido
+## CT-RN20-001
 
 **ID:** CT-RN20-001
 
