@@ -2,7 +2,6 @@ Este projeto trata-se de uma API cujo objetivo é permitir o registro da aliment
 
 
 
-# Regras de Negócio
 
 ## Realizar Login
 
