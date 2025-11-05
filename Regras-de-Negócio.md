@@ -1,4 +1,4 @@
-#Realizar Login
+# Realizar Login
 
 1. O usuário só poderá realizar login se fornecer um nome de usuário e senha válidos.
 2. Ao se informar credenciais inválidas, deverá retornar um erro com o código de retorno 401.
@@ -21,7 +21,7 @@
 1. Apenas usuários autenticados podem alterar os dados de um animal.
 2. Não é permitido alterar o nome do animal para um nome já existente para o mesmo tutor.
 
-# Excluri Animal
+# Excluir Animal
 
 1. O animal só poderá ser excluído se existir no banco de dados. Caso o ID informado não corresponda a um animal cadastrado, a API deve retornar status 404 com uma mensagem de erro apropriada.
 2. Ao se informar um número de ID de animal válido, o sistema deverá permitir a sua exclusão.
@@ -31,17 +31,17 @@
 1. Só é possível registrar alimentação para animais existentes e ativos.
 2. Não é permitido registrar duas alimentações para o mesmo animal no mesmo horário.
 
-# Listar todas as alimentações
+# Listar Todas as Alimentações
 
 1. Se não houver nenhum registro de alimentação cadastrado, o endpoint deve retornar um array vazio sem exibir mensagem de erro
 2. Apenas usuários autenticados podem acessar o histórico de alimentações.
 
-# Listar alimentações de um animal
+# Listar Alimentações De um Animal
 
 1. O endpoint só retorna a lista de alimentações se o animal com o animalId informado existir. Caso contrário, a API deve retornar status 404 com uma mensagem de erro apropriada.
 2. Se o animal existir, mas não houver nenhum registro de alimentação para ele, o endpoint deve retornar um array vazio ([]) com status 200, sem mensagem de erro.
 
-# Excluir alimentação
+# Excluir Alimentação
 
 
 1. O alimentação só poderá ser excluído se existir no banco de dados. Caso o ID informado não corresponda a um animal cadastrado, a API deve retornar status 404 com uma mensagem de erro apropriada.
