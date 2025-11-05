@@ -32,7 +32,7 @@
 - Usuário autenticado recebe um token de acesso válido.
 - Tentativas inválidas de login retornam erro e não geram token.
 
-## Caso de Teste: Retorno de erro ao informar credenciais inválidas (RN2)
+## Caso de Teste: Validar retorno de erro ao informar credenciais inválidas (RN2)
 
 **ID:** CT-RN2-001
 
