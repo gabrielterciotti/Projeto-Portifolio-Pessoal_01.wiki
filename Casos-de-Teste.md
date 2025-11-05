@@ -1,4 +1,4 @@
-## Caso de Teste: Login do Usuário (RN1)
+## Login do Usuário (RN1)
 
 **ID:** CT-RN1-001
 
@@ -32,7 +32,7 @@
 - Usuário autenticado recebe um token de acesso válido.
 - Tentativas inválidas de login retornam erro e não geram token.
 
-## Caso de Teste: Validar retorno de erro ao informar credenciais inválidas (RN2)
+## Validar retorno de erro ao informar credenciais inválidas (RN2)
 
 **ID:** CT-RN2-001
 
