@@ -65,3 +65,38 @@
 **Pós-Condições:**
 - Nenhum token de autenticação é gerado.
 - O usuário permanece não autenticado no sistema.
+
+
+## Cadastro de animal com nome duplicado para o mesmo tutor (RN3)
+
+**ID:** CT-RN3-001
+
+**Título:** Verificar que não é permitido cadastrar dois animais com o mesmo nome para o mesmo tutor.
+
+**Prioridade:** Alta
+
+**Rastreabilidade:**
+- Requisito de Negócio: RN3
+- Requisito Funcional: RF-Cadastro-Animal-Restricao-Nome
+
+**Pré-Condições:**
+- O endpoint de cadastro de animais (/api/animais) deve estar operacional.
+- O tutor de teste deve existir no banco de dados.
+- O animal com nome "Rex" já deve estar cadastrado para o tutor de teste.
+
+---
+
+| Passo | Ação                                                                           | Resultados Esperados                        |
+|-------|--------------------------------------------------------------------------------|---------------------------------------------|
+| 1     | Enviar requisição POST para o endpoint `/api/animais`                           | O sistema recebe a requisição.              |
+|       | com o payload: `{ "nome": "Rex", "tutor_id": "tutor_teste" }`                  |                                             |
+| 2     | Enviar nova requisição POST para o mesmo endpoint com mesmo nome e tutor        | O sistema recebe a requisição.              |
+|       | `{ "nome": "Rex", "tutor_id": "tutor_teste" }`                                 |                                             |
+| 3     | Verificar o status e mensagem da resposta da segunda requisição                 | Sistema retorna erro, como HTTP 400/409 com |
+|       |                                                                                | mensagem: "Já existe um animal com esse nome para este tutor." |
+
+---
+
+**Pós-Condições:**
+- O segundo animal com nome duplicado não é cadastrado para o mesmo tutor.
+- O sistema impede a duplicidade, mantendo a integridade dos dados.
