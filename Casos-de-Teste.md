@@ -231,3 +231,70 @@
 **Pós-Condições:**
 - Nenhuma informação de animal é retornada.
 - Sistema retorna erro e indica ausência do animal solicitado.
+
+## Usuário não autenticado não pode consultar animal
+
+**ID:** CT-RN8-001
+
+**Título:** Verificar que o sistema impede usuários não autenticados de realizar consulta por animal.
+
+**Prioridade:** Alta
+
+**Rastreabilidade:**
+- Requisito de Negócio: RN8
+- Requisito Funcional: RF-Restricao-Consulta-Animal
+
+**Pré-Condições:**
+- O endpoint de consulta de animais (/api/animais/{id}) deve estar operacional.
+- O ID de um animal válido deve existir no banco de dados.
+- A requisição deve ser realizada sem transmitir token de autenticação válido.
+
+---
+
+| Passo | Ação                                                                    | Resultados Esperados                       |
+|-------|-------------------------------------------------------------------------|--------------------------------------------|
+| 1     | Enviar requisição GET para o endpoint `/api/animais/{id_valido}`        | O sistema recebe a requisição.             |
+|       | sem qualquer informação/transmissão de credenciais                      |                                            |
+| 2     | Verificar o status da resposta HTTP                                     | Sistema retorna erro HTTP 401 (Unauthorized)|
+| 3     | Validar o corpo da resposta para mensagem de acesso negado              | Corpo da resposta contém mensagem de erro: |
+|       |                                                                         | "Usuário não autenticado" ou equivalente   |
+
+---
+
+**Pós-Condições:**
+- Nenhuma informação do animal consultado é exibida ao usuário não autenticado.
+- O sistema mantém a restrição de acesso.
+
+## Usuário não autenticado não pode alterar dados de animal
+
+**ID:** CT-RN9-001
+
+**Título:** Verificar que apenas usuários autenticados podem alterar os dados de um animal.
+
+**Prioridade:** Alta
+
+**Rastreabilidade:**
+- Requisito de Negócio: RN9
+- Requisito Funcional: RF-Restricao-Alteracao-Animal
+
+**Pré-Condições:**
+- O endpoint de atualização de animal (/api/animais/{id}) deve estar operacional.
+- O ID de um animal válido deve existir no banco de dados.
+- A requisição de alteração deve ser realizada sem transmitir token de autenticação válido.
+
+---
+
+| Passo | Ação                                                                  | Resultados Esperados                       |
+|-------|-----------------------------------------------------------------------|--------------------------------------------|
+| 1     | Enviar requisição PUT/PATCH para o endpoint `/api/animais/{id_valido}`| O sistema recebe a requisição.             |
+|       | sem qualquer informação/transmissão de credenciais                    |                                            |
+|       | com um payload para alteração (ex: `{ "nome": "NovoNome" }`)          |                                            |
+| 2     | Verificar o status da resposta HTTP                                   | Sistema retorna erro HTTP 401 (Unauthorized)|
+| 3     | Validar o corpo da resposta para mensagem de acesso negado            | Corpo da resposta contém mensagem de erro: |
+|       |                                                                       | "Usuário não autenticado" ou equivalente   |
+
+---
+
+**Pós-Condições:**
+- Nenhuma alteração é realizada nos dados do animal.
+- O sistema mantém a restrição de acesso para alteração.
