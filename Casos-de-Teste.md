@@ -1,4 +1,4 @@
-## # Caso de Teste: Login do Usuário (RN1)
+## Caso de Teste: Login do Usuário (RN1)
 
 **ID:** CT-RN1-001
 
