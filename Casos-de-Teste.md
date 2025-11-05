@@ -11,7 +11,7 @@
 - Requisito Funcional: RF-Login-Usuário
 
 **Pré-Condições:**
-- O endpoint de autenticação (/api/login) deve estar operacional.
+- O endpoint de autenticação (/auth/login) deve estar operacional.
 - O usuário de teste deve existir no banco de dados com credenciais válidas.
 - Os dados necessários para a requisição (JSON com username e password) devem estar disponíveis.
 
@@ -21,7 +21,7 @@
 |-------|----------------------------------------------------------------------|----------------------------------------------------|
 | 1     | Enviar requisição POST para o endpoint `/api/login`                  | O sistema recebe a requisição.                     |
 |       | com o payload:                                                       |                                                    |
-|       | `{ "username": "usuario_teste", "password": "senha_valida" }`        |                                                    |
+|       | `{ "username": "admin", "password": "admin" }`        |                                                    |
 | 2     | Verificar o status da resposta HTTP                                  | Status HTTP 200 (OK) é retornado.                  |
 | 3     | Validar a presença de token de autenticação na resposta              | O corpo da resposta contém um token válido.        |
 | 4     | Enviar requisição POST com credenciais incorretas                    | Status HTTP 401 (Unauthorized) é retornado.        |
