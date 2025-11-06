@@ -1,4 +1,4 @@
-# User Stories Baseadas nas Regras de Negócio
+# User Stories
 
 ---
 
