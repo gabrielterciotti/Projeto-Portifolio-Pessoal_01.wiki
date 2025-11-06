@@ -2,7 +2,7 @@
 ## 1. Épico e Estimativa Geral de Esforço em Testes
 
 **Épico:** Gerenciamento de Animais e Alimentações com Autenticação de Usuário  
-**Estimativa Geral de Esforço:** Média — 10 dias de testes funcionais manuais
+**Estimativa Geral de Esforço:** Média — 14 story points para teste
 
 ---
 
