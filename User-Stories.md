@@ -2,7 +2,7 @@
 
 ## 1. Realizar Login
 
-### User Story — Realizar login com autenticação de credenciais
+### Realizar login com autenticação de credenciais
 **Como** usuário cadastrado  
 **Quero** realizar login utilizando nome de usuário e senha válidos  
 **Para que** eu possa acessar o meu painel no sistema
@@ -15,7 +15,7 @@
 
 ## 2. Registrar Animal
 
-### User Story — Cadastro de Animal pelo Tutor
+### Cadastro de Animal pelo Tutor
 **Como** tutor  
 **Quero** cadastrar um novo animal com um nome único entre meus animais e uma idade válida  
 **Para que** minhas informações fiquem organizadas e corretas no sistema
@@ -28,7 +28,7 @@
 
 ## 3. Listar Todos os Animais
 
-### User Story — Visualizar Lista de Animais
+### Visualizar Lista de Animais
 **Como** usuário autenticado  
 **Quero** visualizar a lista de todos os animais cadastrados  
 **Para que** eu possa consultar os animais disponíveis no sistema
@@ -41,7 +41,7 @@
 
 ## 4. Realizar Busca por Animal
 
-### User Story — Consultar Animal Específico
+### Consultar Animal Específico
 **Como** usuário autenticado  
 **Quero** consultar um animal específico pelo seu identificador  
 **Para que** eu possa ver detalhes de determinado animal
@@ -54,7 +54,7 @@
 
 ## 5. Alterar Dados do Animal
 
-### User Story — Alteração de Dados de Animal
+### Alteração de Dados de Animal
 **Como** usuário autenticado  
 **Quero** alterar os dados de um animal cadastrado  
 **Para que** as informações do animal estejam sempre atualizadas e corretas
@@ -67,7 +67,7 @@
 
 ## 6. Excluir Animal
 
-### User Story — Exclusão de Animal
+### Exclusão de Animal
 **Como** tutor  
 **Quero** excluir um animal cadastrado que pertence a mim  
 **Para que** eu possa remover registros desnecessários ou incorretos
@@ -80,7 +80,7 @@
 
 ## 7. Registrar Alimentação
 
-### User Story — Registrar Alimentação de Animal
+### Registrar Alimentação de Animal
 **Como** tutor de animal ativo  
 **Quero** registrar alimentações para meus animais garantindo que não haja duplicidade de registros para o mesmo horário  
 **Para que** o histórico alimentar do animal esteja correto
@@ -93,7 +93,7 @@
 
 ## 8. Listar Todas as Alimentações
 
-### User Story — Visualizar Histórico Geral de Alimentações
+### Visualizar Histórico Geral de Alimentações
 **Como** usuário autenticado  
 **Quero** acessar o histórico de todas as alimentações registradas no sistema  
 **Para que** eu possa monitorar a rotina alimentar dos animais
@@ -106,7 +106,7 @@
 
 ## 9. Listar Alimentações de um Animal
 
-### User Story — Visualizar Histórico de Alimentações de Um Animal
+### Visualizar Histórico de Alimentações de Um Animal
 **Como** usuário autenticado  
 **Quero** acessar o histórico de alimentações de um animal específico  
 **Para que** eu possa monitorar sua rotina alimentar individualmente
@@ -119,7 +119,7 @@
 
 ## 10. Excluir Alimentação
 
-### User Story — Exclusão de Registro de Alimentação
+### Exclusão de Registro de Alimentação
 **Como** tutor  
 **Quero** excluir um registro de alimentação de animal pelo seu identificador  
 **Para que** eu possa remover registros alimentares incorretos
