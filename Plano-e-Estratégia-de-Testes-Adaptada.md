@@ -10,16 +10,16 @@
 
 | Código | Descrição | Esforço |
 |--------|------------|----------|
-| US01 | Realizar login com autenticação de credenciais | 1 dia |
-| US02 | Cadastro de Animal pelo Tutor | 1 dia |
-| US03 | Visualizar lista de todos os animais cadastrados | 1 dia |
-| US04 | Consultar animal específico | 1 dia |
-| US05 | Alteração de dados de um animal cadastrado | 1 dia |
-| US06 | Exclusão de animal | 1 dia |
-| US07 | Registrar alimentação de animal | 1 dia |
-| US08 | Visualizar histórico geral de alimentações | 1 dia |
-| US09 | Visualizar histórico de alimentações de um animal | 1 dia |
-| US10 | Exclusão de registro de alimentação | 1 dia |
+| US01 | Realizar login com autenticação de credenciais | 2 sp |
+| US02 | Cadastro de Animal pelo Tutor | 2 sp |
+| US03 | Visualizar lista de todos os animais cadastrados | 1 sp |
+| US04 | Consultar animal específico | 1 sp |
+| US05 | Alteração de dados de um animal cadastrado | 2 sp |
+| US06 | Exclusão de animal | 1 sp |
+| US07 | Registrar alimentação de animal | 2 sp |
+| US08 | Visualizar histórico geral de alimentações | 1 sp |
+| US09 | Visualizar histórico de alimentações de um animal | 1 sp |
+| US10 | Exclusão de registro de alimentação | 1 sp |
 
 ---
 
