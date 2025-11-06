@@ -1,5 +1,3 @@
-# User Stories
-
 ---
 
 ## 1. Realizar Login
