@@ -47,7 +47,7 @@
 
 - **CT04 → CT-RN4-001:** Validar que não é permitido cadastrar um animal cuja idade não seja um número inteiro positivo.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar erro HTTP 400 com mensagem de validação de idade.
+  **Resultado Esperado:** Retornar erro HTTP 400 com mensagem de validação de idade caso seja tentado cadastrar um animal cuja idade não seja um número inteiro positivo.  
 
 ---
 
@@ -55,11 +55,11 @@
 
 - **CT05 → CT-RN5-001:** Verificar que o sistema impede usuários não autenticados de visualizar a lista de animais.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar erro HTTP 401 Unauthorized.
+  **Resultado Esperado:** Retornar erro HTTP 401 Unauthorized e não permitir a visualização da lista
 
 - **CT06 → CT-RN6-001:** Verificar que o endpoint retorna um array vazio e status 200 quando não há animais cadastrados.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar [] e status 200 OK.
+  **Resultado Esperado:** Retornar [] e status 200 OK caso não haja animais cadastrados
 
 ---
 
@@ -71,7 +71,7 @@
 
 - **CT08 → CT-RN8-001:** Verificar que o sistema impede usuários não autenticados de realizar consulta por animal.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar 401 Unauthorized com mensagem de acesso negado.
+  **Resultado Esperado:** Retornar 401 Unauthorized com mensagem de acesso não autorizado.
 
 ---
 
@@ -79,11 +79,11 @@
 
 - **CT09 → CT-RN9-001:** Verificar que apenas usuários autenticados podem alterar os dados de um animal.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar 401 Unauthorized ao tentar alterar sem autenticação.
+  **Resultado Esperado:** Retornar 401 Unauthorized ao tentar alterar os dados de um animal sem autenticação.
 
 - **CT10 → CT-RN10-001:** Verificar que o sistema impede que o nome de um animal seja alterado para um nome já existente para o mesmo tutor.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar erro HTTP 400/409 (Conflict) e mensagem de duplicidade.
+  **Resultado Esperado:** Retornar erro HTTP 400 Bad Request ao usuário.
 
 ---
 
@@ -91,11 +91,11 @@
 
 - **CT11 → CT-RN11-001:** Verificar que o sistema retorna erro ao tentar excluir um animal inexistente.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar 404 Not Found.
+  **Resultado Esperado:** Retornar 404 Not Found e não permitir a exclusão do animal
 
 - **CT12 → CT-RN12-001:** Verificar que o sistema permite a exclusão de um animal ao informar um número de ID válido.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar 200 OK ou 204 No Content.
+  **Resultado Esperado:** Retornar 200 e realizar a exclusão do animal
 
 ---
 
@@ -103,11 +103,11 @@
 
 - **CT13 → CT-RN13-001:** Verificar que o sistema permite registrar alimentação apenas para animais existentes e ativos.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar 201 Created.
+  **Resultado Esperado:** Criar o registro da alimentação e retornar 201 Created
 
 - **CT14 → CT-RN14-001:** Verificar que o sistema impede o registro de duas alimentações para o mesmo animal no mesmo horário.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar 400/409 (Conflict) com mensagem de duplicidade de horário.
+  **Resultado Esperado:** Retornar mensagem de erro 400 e não realizare o registro da alimentação.
 
 ---
 
@@ -115,11 +115,11 @@
 
 - **CT15 → CT-RN15-001:** Verificar que o endpoint retorna um array vazio e status 200 quando não há registros de alimentação cadastrados.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar [] e status 200.
+  **Resultado Esperado:** Retornar um array vazio e o código de retorno 200.
 
 - **CT16 → CT-RN16-001:** Verificar que o sistema impede usuários não autenticados de acessar o histórico de alimentações de um animal.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar 401 Unauthorized.
+  **Resultado Esperado:** Não permitir o acesso às alimentações dos animais e retornar 401 Unauthorized.
 
 ---
 
@@ -127,11 +127,11 @@
 
 - **CT17 → CT-RN17-001:** Verificar que o endpoint retorna erro ao tentar acessar a lista de alimentações de um animal inexistente.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar 404 Not Found.
+  **Resultado Esperado:** Retornar na resposta da requisição o código 404 Not Found.
 
 - **CT18 → CT-RN18-001:** Verificar que o endpoint retorna array vazio e status 200 quando o animal existe mas não há registros de alimentação.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar [] e status 200 OK.
+  **Resultado Esperado:** Retornar um array vazio e status 200 OK.
 
 ---
 
@@ -143,7 +143,7 @@
 
 - **CT20 → CT-RN20-001:** Verificar que o sistema permite a exclusão de um registro de alimentação ao informar um número de ID válido.  
   **Camada:** API  
-  **Resultado Esperado:** Retornar 200 OK ou 204 No Content.
+  **Resultado Esperado:** Sistema realizar a exclusão e retornar 200 OK.
 
 ---
 
@@ -163,29 +163,4 @@
 
 ---
 
-## 6. Automação de Testes
 
-| ID | Condição | Resultado Esperado | Camada |
-|----|-----------|--------------------|---------|
-| AT01 | Validar login e autenticação via token | Retornar 200 com token válido | API |
-| AT02 | CRUD completo de animal | Sucesso em todas as operações | API |
-| AT03 | CRUD de alimentação | Sucesso em todas as operações | API |
-
----
-
-## 7. Mapeamento dos Dados de Teste
-
-| Dado | Tipo | Responsável | Status |
-|------|------|--------------|---------|
-| Usuário padrão autenticado | Mock | QA | Criado |
-| Animais de teste (com e sem duplicidade) | Mock | QA | Criado |
-| Alimentações de teste | Mock | QA | Criado |
-
----
-
-## 8. Defeitos Conhecidos
-
-| ID | Defeito | Camada |
-|----|----------|---------|
-| DF01 | API não retorna mensagem específica em 401 | API |
-| DF02 | Validação de duplicidade de nome de animal sensível a maiúsculas/minúsculas | API |
