@@ -19,18 +19,18 @@
 
 | Passo | Ação                                                                 | Resultados Esperados                               |
 |-------|----------------------------------------------------------------------|----------------------------------------------------|
-| 1     | Enviar requisição POST para o endpoint `/api/login`                  | O sistema recebe a requisição.                     |
+| 1     | Enviar requisição POST para o endpoint `/auth/login`                  | O sistema recebe a requisição.                     |
 |       | com o payload:                                                       |                                                    |
 |       | `{ "username": "admin", "password": "admin" }`        |                                                    |
 | 2     | Verificar o status da resposta HTTP                                  | Status HTTP 200 (OK) é retornado.                  |
 | 3     | Validar a presença de token de autenticação na resposta              | O corpo da resposta contém um token válido.        |
-| 4     | Enviar requisição POST com credenciais incorretas                    | Status HTTP 401 (Unauthorized) é retornado.        |
+
 
 ---
 
 **Pós-Condições:**
 - Usuário autenticado recebe um token de acesso válido.
-- Tentativas inválidas de login retornam erro e não geram token.
+
 
 ## CT-RN2-001
 
@@ -45,7 +45,7 @@
 - Requisito Funcional: RF-Login-Erro-Credenciais-Invalidas
 
 **Pré-Condições:**
-- O endpoint de autenticação `/api/login` deve estar operacional.
+- O endpoint de autenticação `/auth/login` deve estar operacional.
 - O usuário de teste NÃO deve possuir as credenciais informadas no banco de dados.
 - Os dados para execução do teste (JSON inválido: username ou password incorretos) devem estar preparados.
 
@@ -80,7 +80,7 @@
 - Requisito Funcional: RF-Cadastro-Animal-Restricao-Nome
 
 **Pré-Condições:**
-- O endpoint de cadastro de animais (/api/animais) deve estar operacional.
+- O endpoint de cadastro de animais (/animais) deve estar operacional.
 - O tutor de teste deve existir no banco de dados.
 - O animal com nome "Rex" já deve estar cadastrado para o tutor de teste.
 
@@ -88,11 +88,11 @@
 
 | Passo | Ação                                                                           | Resultados Esperados                        |
 |-------|--------------------------------------------------------------------------------|---------------------------------------------|
-| 1     | Enviar requisição POST para o endpoint `/api/animais`                           | O sistema recebe a requisição.              |
+| 1     | Enviar requisição POST para o endpoint `/animais`                              | O sistema recebe a requisição.              |
 |       | com o payload: `{ "nome": "Rex", "tutor_id": "tutor_teste" }`                  |                                             |
-| 2     | Enviar nova requisição POST para o mesmo endpoint com mesmo nome e tutor        | O sistema recebe a requisição.              |
+| 2     | Enviar nova requisição POST para o mesmo endpoint com mesmo nome e tutor       | O sistema recebe a requisição.              |
 |       | `{ "nome": "Rex", "tutor_id": "tutor_teste" }`                                 |                                             |
-| 3     | Verificar o status e mensagem da resposta da segunda requisição                 | Sistema retorna erro, como HTTP 400/409 com |
+| 3     | Verificar o status e mensagem da resposta da segunda requisição                | Sistema retorna erro, como HTTP 400/409 com |
 |       |                                                                                | mensagem: "Já existe um animal com esse nome para este tutor." |
 
 ---
@@ -114,20 +114,20 @@
 - Requisito Funcional: RF-Cadastro-Animal-Restricao-Idade
 
 **Pré-Condições:**
-- O endpoint de cadastro de animais (/api/animais) deve estar operacional.
-- O tutor de teste deve existir no banco de dados.
+- O endpoint de cadastro de animais (/animais) deve estar operacional.
+
 
 ---
 
 | Passo | Ação                                                                                  | Resultados Esperados                        |
 |-------|---------------------------------------------------------------------------------------|---------------------------------------------|
-| 1     | Enviar requisição POST para o endpoint `/api/animais` com idade negativa              | Sistema retorna erro (HTTP 400/422)         |
-|       | Payload: `{ "nome": "Bidu", "tutor_id": "tutor_teste", "idade": -2 }`                | Mensagem: "A idade deve ser um inteiro positivo." |
-| 2     | Enviar requisição POST para o endpoint `/api/animais` com idade zero                  | Sistema retorna erro (HTTP 400/422)         |
-|       | Payload: `{ "nome": "Bidu", "tutor_id": "tutor_teste", "idade": 0 }`                 | Mensagem: "A idade deve ser um inteiro positivo." |
-| 3     | Enviar requisição POST para o endpoint `/api/animais` com idade decimal ou texto      | Sistema retorna erro (HTTP 400/422)         |
-|       | Payload: `{ "nome": "Bidu", "tutor_id": "tutor_teste", "idade": 3.5 }`               | Mensagem: "A idade deve ser um inteiro positivo." |
-|       | Payload: `{ "nome": "Bidu", "tutor_id": "tutor_teste", "idade": "cinco" }`           | Mensagem: "A idade deve ser um inteiro positivo." |
+| 1     | Enviar requisição POST para o endpoint `/api/animais` com idade negativa              | Sistema retorna erro (HTTP 400)         |
+|       | Payload: `{ "nome": "Bidu", "idade": -2, "especie": canino, "tutor": "string" }`                | Mensagem: "A idade deve ser um inteiro positivo." |
+| 2     | Enviar requisição POST para o endpoint `/api/animais` com idade zero                  | Sistema retorna erro (HTTP 400)         |
+|       | Payload: `{ "nome": "Bidu", "idade": 0, "especie": canino, "tutor": "string" }`                 | Mensagem: "A idade deve ser um inteiro positivo." |
+| 3     | Enviar requisição POST para o endpoint `/api/animais` com idade decimal ou texto      | Sistema retorna erro (HTTP 400)         |
+|       | Payload: `{ "nome": "Bidu", "idade": 3.5, "especie": canino, "tutor": "string" }`               | Mensagem: "A idade deve ser um inteiro positivo." |
+|       | Payload: `{ "nome": "Bidu", "idade": "dois", "especie": canino, "tutor": "string" }`           | Mensagem: "A idade deve ser um inteiro positivo." |
 
 ---
 
@@ -149,14 +149,14 @@
 - Requisito Funcional: RF-Restricao-Visualizacao-Animais
 
 **Pré-Condições:**
-- O endpoint de listagem de animais (/api/animais) deve estar operacional.
+- O endpoint de listagem de animais (/animais) deve estar operacional.
 - Não deve ser fornecido token de autenticação válido na requisição.
 
 ---
 
 | Passo | Ação                                                         | Resultados Esperados                           |
 |-------|--------------------------------------------------------------|------------------------------------------------|
-| 1     | Enviar requisição GET para o endpoint `/api/animais`         | O sistema recebe a requisição.                 |
+| 1     | Enviar requisição GET para o endpoint `/animais`         | O sistema recebe a requisição.                 |
 |       | sem qualquer informação/transmissão de credenciais            |                                                |
 | 2     | Verificar o status da resposta HTTP                          | Sistema retorna erro HTTP 401 (Unauthorized)   |
 | 3     | Validar o corpo da resposta para mensagem de acesso negado    | Corpo da resposta contém mensagem de erro:     |
@@ -181,7 +181,7 @@
 - Requisito Funcional: RF-Lista-Animais-ArrayVazio
 
 **Pré-Condições:**
-- O endpoint de listagem de animais (/api/animais) deve estar operacional.
+- O endpoint de listagem de animais (/animais) deve estar operacional.
 - Nenhum animal deve estar cadastrado no banco de dados.
 - O usuário deve estar autenticado e possuir permissão para consultar a lista.
 
@@ -189,7 +189,7 @@
 
 | Passo | Ação                                                         | Resultados Esperados                           |
 |-------|--------------------------------------------------------------|------------------------------------------------|
-| 1     | Enviar requisição GET autenticada para o endpoint `/api/animais` | O sistema recebe a requisição.             |
+| 1     | Enviar requisição GET autenticada para o endpoint `/animais` | O sistema recebe a requisição.             |
 | 2     | Verificar o status da resposta HTTP                          | Sistema retorna HTTP 200 (OK).                 |
 | 3     | Validar o corpo da resposta                                  | Corpo da resposta contém um array vazio: `[]`. |
 |       |                                                              | Nenhuma mensagem de erro deve estar presente.  |
@@ -213,7 +213,7 @@
 - Requisito Funcional: RF-Consulta-Animal-Inexistente
 
 **Pré-Condições:**
-- O endpoint de consulta de animal (/api/animais/{id}) deve estar operacional.
+- O endpoint de consulta de animal (/animais/{id}) deve estar operacional.
 - O usuário deve estar autenticado e possuir permissão para consultar animais.
 - O ID de animal informado na requisição não deve existir no banco de dados.
 
@@ -221,7 +221,7 @@
 
 | Passo | Ação                                                                                                  | Resultados Esperados                              |
 |-------|-------------------------------------------------------------------------------------------------------|---------------------------------------------------|
-| 1     | Enviar requisição GET autenticada para o endpoint `/api/animais/{id_inexistente}`                     | O sistema recebe a requisição.                    |
+| 1     | Enviar requisição GET autenticada para o endpoint `/animais/{id_inexistente}`                     | O sistema recebe a requisição.                    |
 | 2     | Verificar o status da resposta HTTP                                                                   | Sistema retorna HTTP 404 (Not Found) ou equivalente|
 | 3     | Validar o corpo da resposta para mensagem de erro apropriada                                          | Corpo da resposta contém mensagem de erro:        |
 |       |                                                                                                       | "Animal não encontrado" ou equivalente            |
@@ -245,7 +245,7 @@
 - Requisito Funcional: RF-Restricao-Consulta-Animal
 
 **Pré-Condições:**
-- O endpoint de consulta de animais (/api/animais/{id}) deve estar operacional.
+- O endpoint de consulta de animais (/animais/{id}) deve estar operacional.
 - O ID de um animal válido deve existir no banco de dados.
 - A requisição deve ser realizada sem transmitir token de autenticação válido.
 
@@ -253,7 +253,7 @@
 
 | Passo | Ação                                                                    | Resultados Esperados                       |
 |-------|-------------------------------------------------------------------------|--------------------------------------------|
-| 1     | Enviar requisição GET para o endpoint `/api/animais/{id_valido}`        | O sistema recebe a requisição.             |
+| 1     | Enviar requisição GET para o endpoint `/animais/{id_valido}`        | O sistema recebe a requisição.             |
 |       | sem qualquer informação/transmissão de credenciais                      |                                            |
 | 2     | Verificar o status da resposta HTTP                                     | Sistema retorna erro HTTP 401 (Unauthorized)|
 | 3     | Validar o corpo da resposta para mensagem de acesso negado              | Corpo da resposta contém mensagem de erro: |
@@ -278,7 +278,7 @@
 - Requisito Funcional: RF-Restricao-Alteracao-Animal
 
 **Pré-Condições:**
-- O endpoint de atualização de animal (/api/animais/{id}) deve estar operacional.
+- O endpoint de atualização de animal (/animais/{id}) deve estar operacional.
 - O ID de um animal válido deve existir no banco de dados.
 - A requisição de alteração deve ser realizada sem transmitir token de autenticação válido.
 
@@ -286,7 +286,7 @@
 
 | Passo | Ação                                                                  | Resultados Esperados                       |
 |-------|-----------------------------------------------------------------------|--------------------------------------------|
-| 1     | Enviar requisição PUT/PATCH para o endpoint `/api/animais/{id_valido}`| O sistema recebe a requisição.             |
+| 1     | Enviar requisição PUT/PATCH para o endpoint `/animais/{id_valido}`| O sistema recebe a requisição.             |
 |       | sem qualquer informação/transmissão de credenciais                    |                                            |
 |       | com um payload para alteração (ex: `{ "nome": "NovoNome" }`)          |                                            |
 | 2     | Verificar o status da resposta HTTP                                   | Sistema retorna erro HTTP 401 (Unauthorized)|
@@ -312,7 +312,7 @@
 - Requisito Funcional: RF-Alteracao-Animal-NomeDuplicado
 
 **Pré-Condições:**
-- O endpoint de atualização de animal (/api/animais/{id}) deve estar operacional.
+- O endpoint de atualização de animal (/animais/{id}) deve estar operacional.
 - O tutor de teste deve existir no banco de dados.
 - Existir pelo menos dois animais cadastrados para o mesmo tutor com nomes distintos (ex: "Rex" e "Bidu").
 - A requisição de alteração deve ser realizada por usuário autenticado.
@@ -321,10 +321,10 @@
 
 | Passo | Ação                                                                                    | Resultados Esperados                                   |
 |-------|-----------------------------------------------------------------------------------------|--------------------------------------------------------|
-| 1     | Enviar requisição PUT/PATCH autenticada para `/api/animais/{id_bidu}`                   | O sistema recebe a requisição.                         |
+| 1     | Enviar requisição PUT autenticada para `/animais/{id_bidu}`                   | O sistema recebe a requisição.                         |
 |       | com payload solicitando alteração do nome do animal de "Bidu" para "Rex"                |                                                        |
 |       | `{ "nome": "Rex" }`                                                                    |                                                        |
-| 2     | Verificar o status da resposta HTTP                                                     | Sistema retorna erro HTTP 400/409 (Conflict)           |
+| 2     | Verificar o status da resposta HTTP                                                     | Sistema retorna erro HTTP 400          |
 | 3     | Validar o corpo da resposta para mensagem de erro apropriada                            | Corpo da resposta contém mensagem de erro:             |
 |       |                                                                                         | "Já existe um animal com esse nome para este tutor"    |
 
@@ -347,7 +347,7 @@
 - Requisito Funcional: RF-Exclusao-Animal-Inexistente
 
 **Pré-Condições:**
-- O endpoint de exclusão de animal (/api/animais/{id}) deve estar operacional.
+- O endpoint de exclusão de animal (/animais/{id}) deve estar operacional.
 - O usuário deve estar autenticado e possuir permissão para excluir animais.
 - O ID informado na requisição não deve existir no banco de dados.
 
@@ -355,7 +355,7 @@
 
 | Passo | Ação                                                                  | Resultados Esperados                          |
 |-------|-----------------------------------------------------------------------|-----------------------------------------------|
-| 1     | Enviar requisição DELETE autenticada para `/api/animais/{id_inexistente}` | O sistema recebe a requisição.             |
+| 1     | Enviar requisição DELETE autenticada para `/animais/{id_inexistente}` | O sistema recebe a requisição.             |
 | 2     | Verificar o status da resposta HTTP                                   | Sistema retorna HTTP 404 (Not Found)          |
 | 3     | Validar o corpo da resposta para mensagem de erro apropriada          | Corpo da resposta contém mensagem de erro:    |
 |       |                                                                       | "Animal não encontrado" ou equivalente        |
@@ -379,7 +379,7 @@
 - Requisito Funcional: RF-Exclusao-Animal-IdValido
 
 **Pré-Condições:**
-- O endpoint de exclusão de animal (/api/animais/{id}) deve estar operacional.
+- O endpoint de exclusão de animal (/animais/{id}) deve estar operacional.
 - O usuário deve estar autenticado e possuir permissão para excluir animais.
 - O ID informado na requisição deve existir no banco de dados.
 
@@ -387,8 +387,8 @@
 
 | Passo | Ação                                                                  | Resultados Esperados                          |
 |-------|-----------------------------------------------------------------------|-----------------------------------------------|
-| 1     | Enviar requisição DELETE autenticada para `/api/animais/{id_valido}`  | O sistema recebe a requisição.                |
-| 2     | Verificar o status da resposta HTTP                                   | Sistema retorna HTTP 200 (OK) ou 204 (No Content) |
+| 1     | Enviar requisição DELETE autenticada para `/animais/{id_valido}`  | O sistema recebe a requisição.                |
+| 2     | Verificar o status da resposta HTTP                                   | Sistema retorna HTTP 200 (OK) |
 | 3     | Validar a ausência do animal no banco de dados após exclusão          | O animal não pode ser localizado em consultas posteriores|
 
 ---
@@ -410,7 +410,7 @@
 - Requisito Funcional: RF-Registro-Alimentacao-Restricao-Animal
 
 **Pré-Condições:**
-- O endpoint de registro de alimentação (/api/animais/{id}/alimentacao) deve estar operacional.
+- O endpoint de registro de alimentação (/feedings) deve estar operacional.
 - O animal para teste deve existir no banco de dados e estar com status ativo.
 - O usuário deve estar autenticado e possuir permissão para registrar alimentação.
 
@@ -418,7 +418,7 @@
 
 | Passo | Ação                                                                            | Resultados Esperados                      |
 |-------|---------------------------------------------------------------------------------|-------------------------------------------|
-| 1     | Enviar requisição POST autenticada para `/api/animais/{id_ativo}/alimentacao`    | O sistema recebe a requisição.            |
+| 1     | Enviar requisição POST autenticada para `/feedings`    | O sistema recebe a requisição.            |
 |       | com payload contendo dados da alimentação (ex: `{ "tipo": "ração", "quantidade": 100 }`) |                                           |
 | 2     | Verificar o status da resposta HTTP                                              | Sistema retorna HTTP 201 (Created)        |
 | 3     | Validar registro da alimentação para o animal ativo                              | Registro aparece vinculado ao animal após consulta à API |
@@ -442,7 +442,7 @@
 - Requisito Funcional: RF-Registro-Alimentacao-HorarioDuplicado
 
 **Pré-Condições:**
-- O endpoint de registro de alimentação (/api/animais/{id}/alimentacao) deve estar operacional.
+- O endpoint de registro de alimentação (/feedings) deve estar operacional.
 - O animal para teste deve existir no banco de dados e estar com status ativo.
 - O usuário deve estar autenticado e possuir permissão para registrar alimentação.
 - Não deve existir registro de alimentação para o animal no horário de teste.
@@ -451,11 +451,11 @@
 
 | Passo | Ação                                                                              | Resultados Esperados                           |
 |-------|-----------------------------------------------------------------------------------|------------------------------------------------|
-| 1     | Enviar requisição POST autenticada para `/api/animais/{id}/alimentacao`           | O sistema recebe a requisição.                 |
-|       | com payload: `{ "tipo": "ração", "quantidade": 100, "horario": "2025-11-05T08:00:00Z" }` | Sistema cria o registro e retorna HTTP 201 (Created) |
+| 1     | Enviar requisição POST autenticada para `/feedings`           | O sistema recebe a requisição.                 |
+|       | com payload: `{ "animalId": 1, "horario": "2025-11-05T08:00:00Z", "alimento": "ração" "quantidade": 100, }` | Sistema cria o registro e retorna HTTP 201 (Created) |
 | 2     | Enviar nova requisição POST autenticada para o mesmo endpoint com mesmo horário    | O sistema recebe a requisição.                 |
-|       | com payload: `{ "tipo": "ração", "quantidade": 150, "horario": "2025-11-05T08:00:00Z" }` |                                                |
-| 3     | Verificar o status da resposta HTTP da segunda requisição                         | Sistema retorna erro HTTP 400/409 (Conflict)   |
+|       | com payload: `{ "animalId": 1, "horario": "2025-11-05T08:00:00Z", "alimento": "ração" "quantidade": 150, }` |                                                |
+| 3     | Verificar o status da resposta HTTP da segunda requisição                         | Sistema retorna erro HTTP 400   |
 | 4     | Validar o corpo da resposta para mensagem de erro apropriada                      | Mensagem indicando duplicidade de horário      |
 
 ---
@@ -477,7 +477,7 @@
 - Requisito Funcional: RF-Lista-Alimentacao-ArrayVazio
 
 **Pré-Condições:**
-- O endpoint de listagem de alimentação (/api/animais/{id}/alimentacao) deve estar operacional.
+- O endpoint de listagem de alimentação (/feedings) deve estar operacional.
 - O animal para teste deve existir no banco de dados e estar com status ativo.
 - Não deve existir nenhum registro de alimentação associado ao animal para o teste.
 - O usuário deve estar autenticado e possuir permissão para consultar alimentação.
@@ -486,7 +486,7 @@
 
 | Passo | Ação                                                                   | Resultados Esperados                           |
 |-------|------------------------------------------------------------------------|------------------------------------------------|
-| 1     | Enviar requisição GET autenticada para `/api/animais/{id}/alimentacao` | O sistema recebe a requisição.                 |
+| 1     | Enviar requisição GET autenticada para `/feedings` | O sistema recebe a requisição.                 |
 | 2     | Verificar o status da resposta HTTP                                    | Sistema retorna HTTP 200 (OK).                 |
 | 3     | Validar o corpo da resposta                                            | Corpo da resposta contém um array vazio: `[]`. |
 |       |                                                                        | Nenhuma mensagem de erro deve estar presente.  |
@@ -510,7 +510,7 @@
 - Requisito Funcional: RF-Restricao-Historico-Alimentacao
 
 **Pré-Condições:**
-- O endpoint de histórico de alimentações (/api/animais/{id}/alimentacao) deve estar operacional.
+- O endpoint de histórico de alimentações (/feedings/{id}) deve estar operacional.
 - O animal para teste deve existir no banco de dados e estar com status ativo.
 - A requisição deve ser realizada sem transmitir token de autenticação válido.
 
@@ -518,7 +518,7 @@
 
 | Passo | Ação                                                                   | Resultados Esperados                           |
 |-------|------------------------------------------------------------------------|------------------------------------------------|
-| 1     | Enviar requisição GET para `/api/animais/{id}/alimentacao` sem token   | O sistema recebe a requisição.                 |
+| 1     | Enviar requisição GET para `feedings/{id}` sem token   | O sistema recebe a requisição.                 |
 | 2     | Verificar o status da resposta HTTP                                    | Sistema retorna erro HTTP 401 (Unauthorized).  |
 | 3     | Validar o corpo da resposta para mensagem de acesso negado             | Corpo da resposta contém mensagem: "Usuário não autenticado" ou equivalente |
 
@@ -541,7 +541,7 @@
 - Requisito Funcional: RF-Lista-Alimentacao-AnimalInexistente
 
 **Pré-Condições:**
-- O endpoint de listagem de alimentação (/api/animais/{id}/alimentacao) deve estar operacional.
+- O endpoint de listagem de alimentação (feedings/{id}) deve estar operacional.
 - O usuário deve estar autenticado e possuir permissão para consultar alimentação.
 - O animalId informado na requisição NÃO deve existir no banco de dados.
 
@@ -549,7 +549,7 @@
 
 | Passo | Ação                                                                   | Resultados Esperados                          |
 |-------|------------------------------------------------------------------------|-----------------------------------------------|
-| 1     | Enviar requisição GET autenticada para `/api/animais/{id_inexistente}/alimentacao` | O sistema recebe a requisição.        |
+| 1     | Enviar requisição GET autenticada para `feedings/{id_inexistente}` | O sistema recebe a requisição.        |
 | 2     | Verificar o status da resposta HTTP                                    | Sistema retorna erro HTTP 404 (Not Found).    |
 | 3     | Validar o corpo da resposta para mensagem de erro apropriada            | Corpo da resposta contém mensagem de erro:    |
 |       |                                                                        | "Animal não encontrado" ou equivalente        |
@@ -573,7 +573,7 @@
 - Requisito Funcional: RF-Lista-Alimentacao-AnimalSemRegistro
 
 **Pré-Condições:**
-- O endpoint de listagem de alimentação (/api/animais/{id}/alimentacao) deve estar operacional.
+- O endpoint de listagem de alimentação (feedings/{id}) deve estar operacional.
 - O animal para teste deve existir no banco de dados e estar com status ativo.
 - Não deve existir nenhum registro de alimentação associado ao animal.
 - O usuário deve estar autenticado e possuir permissão para consultar alimentação.
@@ -582,7 +582,7 @@
 
 | Passo | Ação                                                                   | Resultados Esperados                          |
 |-------|------------------------------------------------------------------------|------------------------------------------------|
-| 1     | Enviar requisição GET autenticada para `/api/animais/{id_valido}/alimentacao` | O sistema recebe a requisição.         |
+| 1     | Enviar requisição GET autenticada para `feedings/{id_valido}` | O sistema recebe a requisição.         |
 | 2     | Verificar o status da resposta HTTP                                    | Sistema retorna HTTP 200 (OK).                |
 | 3     | Validar o corpo da resposta                                            | Corpo da resposta contém um array vazio: `[]`.|
 |       |                                                                        | Nenhuma mensagem de erro deve estar presente. |
@@ -606,7 +606,7 @@
 - Requisito Funcional: RF-Exclusao-Alimentacao-Inexistente
 
 **Pré-Condições:**
-- O endpoint de exclusão de alimentação (/api/animais/{animalId}/alimentacao/{alimentacaoId}) deve estar operacional.
+- O endpoint de exclusão de alimentação (feedings/{alimentacaoId}) deve estar operacional.
 - O usuário deve estar autenticado e possuir permissão para excluir registros de alimentação.
 - O alimentacaoId informado na requisição não deve existir no banco de dados para o animalId informado.
 
@@ -614,7 +614,7 @@
 
 | Passo | Ação                                                                              | Resultados Esperados                          |
 |-------|-----------------------------------------------------------------------------------|-----------------------------------------------|
-| 1     | Enviar requisição DELETE autenticada para `/api/animais/{animalId}/alimentacao/{alimentacaoId_inexistente}` | O sistema recebe a requisição.   |
+| 1     | Enviar requisição DELETE autenticada para `feedings/{alimentacaoId_inexistente}` | O sistema recebe a requisição.   |
 | 2     | Verificar o status da resposta HTTP                                               | Sistema retorna HTTP 404 (Not Found).         |
 | 3     | Validar o corpo da resposta para mensagem de erro apropriada                      | Corpo da resposta contém mensagem de erro:    |
 |       |                                                                                   | "Registro de alimentação não encontrado" ou equivalente |
@@ -638,7 +638,7 @@
 - Requisito Funcional: RF-Exclusao-Alimentacao-IdValido
 
 **Pré-Condições:**
-- O endpoint de exclusão de alimentação (/api/animais/{animalId}/alimentacao/{alimentacaoId}) deve estar operacional.
+- O endpoint de exclusão de alimentação (feedings/{alimentacaoId}) deve estar operacional.
 - O usuário deve estar autenticado e possuir permissão para excluir registros de alimentação.
 - O alimentacaoId informado na requisição deve existir no banco de dados para o animalId informado.
 
@@ -646,7 +646,7 @@
 
 | Passo | Ação                                                                              | Resultados Esperados                          |
 |-------|-----------------------------------------------------------------------------------|-----------------------------------------------|
-| 1     | Enviar requisição DELETE autenticada para `/api/animais/{animalId}/alimentacao/{alimentacaoId_valido}` | O sistema recebe a requisição.      |
+| 1     | Enviar requisição DELETE autenticada para `feedings/{alimentacaoId_valido}` | O sistema recebe a requisição.      |
 | 2     | Verificar o status da resposta HTTP                                               | Sistema retorna HTTP 200 (OK) ou 204 (No Content). |
 | 3     | Validar a ausência do registro de alimentação no banco de dados após exclusão      | O registro não pode ser localizado em consultas posteriores |
 
